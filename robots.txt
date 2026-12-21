@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://staxbern.github.io/wg-master/sitemap.xml

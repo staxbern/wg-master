@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как проверить VPN на утечки IP и DNS: 5 простых шагов | WG-Мастер</title>
+<meta name="description" content="Проверяем VPN на утечки: реальный IP через WebRTC, DNS-резолверы, геолокация, IPv6 и время. Что делать, если VPN «палит» ваш настоящий адрес.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/kak-proverit-vpn-na-utechki.html">
+<meta property="og:title" content="Как проверить VPN на утечки IP и DNS: 5 простых шагов">
+<meta property="og:description" content="Проверяем VPN на утечки: реальный IP через WebRTC, DNS-резолверы, геолокация, IPv6 и время. Что делать, если VPN «палит» ваш настоящий адрес.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/kak-proverit-vpn-na-utechki.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как проверить VPN на утечки IP и DNS", "description": "Проверяем VPN на утечки: реальный IP через WebRTC, DNS-резолверы, геолокация, IPv6 и время. Что делать, если VPN «палит» ваш настоящий адрес.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/kak-proverit-vpn-na-utechki.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Как проверить VPN на утечки IP и DNS", "item": "https://staxbern.github.io/wg-master/kak-proverit-vpn-na-utechki.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Реальный IP совпадает с IP VPS - это нормально?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это и есть адрес вашего VPN-сервера. Важно, чтобы он не совпадал с адресом домашнего провайдера."}}, {"@type": "Question", "name": "Может ли VPN-клиент сливать DNS?", "acceptedAnswer": {"@type": "Answer", "text": "При неправильной настройке: да. В наших конфигах DNS прописан явно, поэтому утечка маловероятна."}}, {"@type": "Question", "name": "Нужно ли отключать WebRTC?", "acceptedAnswer": {"@type": "Answer", "text": "Если тест показывает только IP VPN: нет. Если появляется реальный IP, отключите WebRTC в браузере или смените клиент."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Как проверить VPN на утечки IP и DNS</div>
+  <article>
+    <h1>Как проверить VPN на утечки IP и DNS</h1>
+    <p class="lead">Даже при включённом VPN часть данных может уходить мимо туннеля. Вот пять простых проверок, которые можно сделать за пару минут.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">1. Проверка внешнего IP</h2>
+<p>Откройте 2ip.ru или аналогичный сервис. IP-адрес и страна должны соответствовать вашему VPN-серверу, а не реальному провайдеру. Если адрес не совпадает с IP VPS, значит, трафик идёт мимо туннеля.</p>
+<h2 id="s2">2. Утечка через WebRTC</h2>
+<p>Браузеры умеют определять локальные и публичные IP через WebRTC. Если VPN не перехватывает этот трафик, сайт может увидеть ваш настоящий провайдерский адрес. Зайдите на страницу WebRTC-теста: в результатах не должно быть российского IP вашего провайдера.</p><p>В большинстве случаев при включённом системном VPN утечки нет. Если она есть: проверьте настройки клиента или отключите WebRTC в браузере.</p>
+<h2 id="s3">3. DNS-утечка</h2>
+<p>DNS-запросы могут идти к серверам провайдера даже при включённом VPN, если в конфиге не задан DNS. В конфигах WG-Мастер всегда прописаны <code>DNS = 1.1.1.1, 8.8.8.8</code> - это снижает риск утечки.</p><p>Проверить резолверы можно на dnsleaktest.com или browserleaks.com: в списке должны быть серверы Cloudflare, Google или вашего VPN, но не DNS провайдера.</p>
+<h2 id="s4">4. IPv6 и геолокация</h2>
+<p>Если у вашего провайдера есть IPv6, а VPN работает только с IPv4, часть трафика может идти напрямую. В конфигах генератора используется <code>AllowedIPs = 0.0.0.0/0</code>, а IPv6 на сервере не раздаётся - это исключает утечку через IPv6.</p><p>Дополнительно проверьте, что сайты определения геолокации показывают страну сервера, а не вашу.</p>
+<h2 id="s5">5. Тест на реальных сервисах</h2>
+<p>Зайдите на сайт, который показывает ваш IP (2ip.ru, whatismyipaddress.com), затем откройте сайт, который обычно заблокирован, и проверьте скорость через speedtest. Если IP совпадает с VPS, а сайты открываются: всё работает.</p>
+<h2 id="s6">Что делать при утечке</h2>
+<ul><li>Проверьте, что VPN подключён именно как системный (а не только в браузере).</li><li>Убедитесь, что в конфиге есть строка DNS.</li><li>Попробуйте другой клиент (AmneziaWG или AmneziaVPN).</li><li>Если проблема сохраняется, генерируйте новый конфиг с MTU 1280 и проверяйте снова.</li></ul>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Реальный IP совпадает с IP VPS - это нормально?</summary><div class="a">Да, это и есть адрес вашего VPN-сервера. Важно, чтобы он не совпадал с адресом домашнего провайдера.</div></details><details><summary>Может ли VPN-клиент сливать DNS?</summary><div class="a">При неправильной настройке: да. В наших конфигах DNS прописан явно, поэтому утечка маловероятна.</div></details><details><summary>Нужно ли отключать WebRTC?</summary><div class="a">Если тест показывает только IP VPN: нет. Если появляется реальный IP, отключите WebRTC в браузере или смените клиент.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="samostoyatelnyy-vpn-ili-trust-vpn.html"><b>Свой VPN на VPS или готовый сервис: что выбрать</b><span>Сравниваем самостоятельный VPN на VPS и готовый сервис Trust VPN: стоимость, время настройки, протоколы, работ…</span></a>
+<a class="rel" href="wireguard-config-generator.html"><b>Генератор WireGuard-конфигов онлайн: инструкция</b><span>Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем от…</span></a>
+<a class="rel" href="belye-spiski-vpn.html"><b>Белые списки и VPN: что работает, а что нет</b><span>Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоко…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

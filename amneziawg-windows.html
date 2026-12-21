@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaWG на Windows: установка, импорт конфига и ошибки | WG-Мастер</title>
+<meta name="description" content="Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, если подключение не устанавливается.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/amneziawg-windows.html">
+<meta property="og:title" content="AmneziaWG на Windows: установка, импорт конфига и ошибки">
+<meta property="og:description" content="Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, если подключение не устанавливается.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/amneziawg-windows.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AmneziaWG на Windows: установка и подключение", "description": "Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, если подключение не устанавливается.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/amneziawg-windows.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "AmneziaWG на Windows: установка и подключение", "item": "https://staxbern.github.io/wg-master/amneziawg-windows.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужен ли отдельный клиент для WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "Если в генераторе выбран режим WireGuard, можно использовать официальное приложение WireGuard для Windows. Для AmneziaWG нужно приложение с поддержкой AWG."}}, {"@type": "Question", "name": "Работает ли AmneziaWG на Windows 7/8?", "acceptedAnswer": {"@type": "Answer", "text": "Официально поддерживаются Windows 10 и 11. На старых системах возможны проблемы с драйвером."}}, {"@type": "Question", "name": "Как импортировать QR-код на компьютере?", "acceptedAnswer": {"@type": "Answer", "text": "Удобнее скопировать текст конфига из генератора и вставить его в клиент. QR-код нужен в основном для телефонов."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>AmneziaWG на Windows: установка и подключение</div>
+  <article>
+    <h1>AmneziaWG на Windows: установка и подключение</h1>
+    <p class="lead">Для Windows нужен клиент AmneziaWG и готовый файл .conf. Установка занимает пару минут, права администратора потребуются один раз.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Что понадобится</h2>
+<ul><li>Готовый конфиг .conf от <a href='index.html#generator'>генератора WG-Мастер</a> (режим AmneziaWG) или QR-код.</li><li>Клиент AmneziaWG для Windows (либо Amnezia VPN с поддержкой AWG).</li><li>Права администратора Windows.</li></ul><p>Скачивайте клиент только с официальных страниц проекта Amnezia или его GitHub-релизов: сторонние сборки могут содержать лишний код.</p>
+<h2 id="s2">Шаг 1. Установка клиента</h2>
+<p>Запустите установщик и следуйте подсказкам мастера. При первом запуске Windows может попросить разрешение на установку сетевого драйвера и создание виртуального адаптера: согласитесь. После установки в системном трее появится значок приложения.</p>
+<h2 id="s3">Шаг 2. Импорт конфигурации</h2>
+<p>Нажмите в приложении «Импорт» (Import) и выберите скачанный файл .conf. В некоторых версиях клиента доступен импорт из буфера обмена: скопируйте текст конфига и нажмите «Вставить».</p><p>Если вы используете один сервер для нескольких устройств, не копируйте один и тот же .conf на разные компьютеры: для каждого устройства лучше создать отдельный конфиг в генераторе, иначе возможны конфликты и дублирующиеся сессии.</p>
+<h2 id="s4">Шаг 3. Подключение</h2>
+<p>Выберите туннель в списке и нажмите «Подключить». Через 1–3 секунды статус сменится на активный. Проверьте результат: откройте 2ip.ru: сайт должен показать IP вашего VPS и страну сервера.</p>
+<h2 id="s5">Если Windows не подключается</h2>
+<p><b>Туннель включается и сразу выключается.</b> Уменьшите MTU до 1280 в генераторе и импортируйте новый конфиг: некоторые провайдеры режут крупные UDP-пакеты.</p><p><b>Нет доступа к сайтам, но подключение активно.</b> Проверьте DNS в конфиге (1.1.1.1 или 8.8.8.8), а также что на сервере действительно выполнен install.sh и включён NAT.</p><p><b>Клиент пишет об ошибке драйвера.</b> Перезагрузите компьютер, временно отключите антивирус с сетевым экраном и запустите клиент от имени администратора.</p><p><b>Работает пару секунд и обрывается.</b> Скорее всего, DPI блокирует UDP. Попробуйте параметры обфускации Jc/Jmin/Jmax побольше (генератор подбирает их случайно: просто сгенерируйте заново) или переходите на протокол поверх TCP/TLS.</p>
+<h2 id="s6">Как удалить VPN из Windows</h2>
+<p>Отключите туннель в клиенте, затем удалите приложение через «Параметры → Приложения». Виртуальный сетевой адаптер удаляется вместе с драйвером приложения.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Нужен ли отдельный клиент для WireGuard?</summary><div class="a">Если в генераторе выбран режим WireGuard, можно использовать официальное приложение WireGuard для Windows. Для AmneziaWG нужно приложение с поддержкой AWG.</div></details><details><summary>Работает ли AmneziaWG на Windows 7/8?</summary><div class="a">Официально поддерживаются Windows 10 и 11. На старых системах возможны проблемы с драйвером.</div></details><details><summary>Как импортировать QR-код на компьютере?</summary><div class="a">Удобнее скопировать текст конфига из генератора и вставить его в клиент. QR-код нужен в основном для телефонов.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="amneziawg-android.html"><b>AmneziaWG на Android: установка и подключение</b><span>Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как прове…</span></a>
+<a class="rel" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение теле…</span></a>
+<a class="rel" href="mtu-1280-wireguard.html"><b>MTU 1280 в WireGuard и AmneziaWG: зачем и как подобрать</b><span>Почему VPN подключается, но сайты не открываются, и как MTU 1280 решает проблемы с фрагментацией в WireGuard и…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

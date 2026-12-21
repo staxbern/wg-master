@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WG-Мастер — генератор конфигов AmneziaWG и WireGuard онлайн, бесплатно</title>
+  <title>WG-Мастер: генератор конфигов AmneziaWG и WireGuard онлайн, бесплатно</title>
   <meta name="description" content="Бесплатный генератор конфигов WireGuard и AmneziaWG для своего VPS: ключи, серверный скрипт установки, клиентские .conf файлы и QR-коды. Работает в браузере, ключи никуда не отправляются.">
   <meta name="keywords" content="amneziawg генератор конфигов, wireguard конфиг генератор, vpn свой сервер, обход блокировок, обход DPI, белые списки">
-  <meta property="og:title" content="WG-Мастер — генератор конфигов AmneziaWG и WireGuard">
+  <meta property="og:title" content="WG-Мастер: генератор конфигов AmneziaWG и WireGuard">
   <meta property="og:description" content="Свой VPN на VPS за 5 минут: ключи, скрипт установки, .conf и QR-коды. Бесплатно, ключи не покидают браузер.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://staxbern.github.io/wg-master/">
+  <meta property="og:url" content="https://staxbern.github.io/wg-master/">
+  <meta property="og:site_name" content="WG-Мастер">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root{
       --bg:#080d18; --bg2:#0d1526; --panel:#111c31; --panel2:#16233d; --line:rgba(148,163,184,.16);
@@ -162,11 +165,20 @@
     details .a{color:var(--muted);font-size:14.5px;padding-bottom:16px;max-width:760px}
     details .a code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:2px 6px;border-radius:6px;color:#cbd5e1}
     .note-warn{display:flex;gap:12px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3);border-radius:14px;padding:14px 16px;font-size:14px;color:#fde68a;margin-top:16px}
+
+    .guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .guide-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s ease,transform .15s ease}
+    .guide-card:hover{border-color:rgba(94,234,212,.5);transform:translateY(-2px)}
+    .guide-card b{font-size:14.5px;line-height:1.3;letter-spacing:-.01em}
+    .guide-card span{color:var(--muted);font-size:12.5px;line-height:1.45}
+    @media(max-width:960px){.guides-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.guides-grid{grid-template-columns:1fr}}
     footer{margin-top:46px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:13px}
     footer .in{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
     @media(max-width:960px){.hero{grid-template-columns:1fr}.hero-art{display:none}.gen-grid{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, Android, iOS, macOS, Linux", "inLanguage": "ru-RU", "description": "Бесплатный генератор конфигов AmneziaWG и WireGuard для своего VPS: ключи, скрипт установки, клиентские .conf и QR-коды.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}}</script>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -179,10 +191,10 @@
     </a>
     <nav>
       <a href="#generator">Генератор</a>
-      <a href="#how">Как настроить</a>
+      <a href="#guides">Гайды</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn btn-acc btn-sm ad-top" href="#" data-ad="bot" target="_blank" rel="noopener">Trust VPN — 3 дня бесплатно</a>
+    <a class="btn btn-acc btn-sm ad-top" href="#" data-ad="bot" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
   </div>
 </header>
 
@@ -191,7 +203,7 @@
     <div>
       <span class="pill"><span class="dot"></span> Бесплатно · без регистрации · работает офлайн</span>
       <h1>Свой VPN на VPS за 5 минут: <em>конфиги WireGuard и AmneziaWG</em> без командной строки</h1>
-      <p class="lead">Введите IP сервера — генератор создаст ключи, готовый скрипт установки, клиентские <b>.conf</b> файлы и QR-коды для телефона. Всё считается прямо в браузере: ключи никуда не отправляются.</p>
+      <p class="lead">Введите IP сервера: генератор создаст ключи, готовый скрипт установки, клиентские <b>.conf</b> файлы и QR-коды для телефона. Всё считается прямо в браузере: ключи никуда не отправляются.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <a class="btn btn-acc" href="#generator">Сгенерировать конфиги</a>
         <a class="btn btn-ghost" href="wg-master.html" download="wg-master.html">Скачать офлайн-версию</a>
@@ -234,7 +246,7 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
           <label class="mode">
             <input type="radio" name="mode" value="awg" checked>
             <b>AmneziaWG</b>
-            <small>Обфускация — обходит блокировку WireGuard по DPI</small>
+            <small>Обфускация: обходит блокировку WireGuard по DPI</small>
           </label>
           <label class="mode">
             <input type="radio" name="mode" value="wg">
@@ -281,15 +293,15 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
           </div>
         </div>
 
-        <button class="btn btn-acc btn-block" type="submit" id="genBtn">Сгенерировать конфиги →</button>
+        <button class="btn btn-acc btn-block" type="submit" id="genBtn">Сгенерировать конфиги</button>
         <div class="err" id="formErr"></div>
-        <p class="hint" style="margin-top:12px">Генератор не сохраняет введённые данные и не отправляет их в сеть. После закрытия страницы ключи исчезнут — сохраните конфиги.</p>
+        <p class="hint" style="margin-top:12px">Генератор не сохраняет введённые данные и не отправляет их в сеть. После закрытия страницы ключи исчезнут: сохраните конфиги.</p>
       </form>
 
       <div class="card" id="resultCard">
         <div class="res-empty" id="emptyState">
           <h2>Здесь появятся готовые конфиги</h2>
-          <div class="ph"><b>1.</b> Скрипт установки для сервера — скопируйте и выполните одну команду на VPS.</div>
+          <div class="ph"><b>1.</b> Скрипт установки для сервера: скопируйте и выполните одну команду на VPS.</div>
           <div class="ph"><b>2.</b> Клиентские <b>.conf</b> для каждого устройства + QR-код для быстрого импорта с телефона.</div>
           <div class="ph"><b>3.</b> Подсказки, как подключить Windows, Android, iOS, macOS и Linux.</div>
           <p class="hint">Заполните IP-адрес сервера слева и нажмите «Сгенерировать конфиги».</p>
@@ -326,7 +338,7 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
               <li>Установите клиент <b id="osWinApp">AmneziaWG</b> с официального сайта или GitHub.</li>
               <li>Нажмите «Импорт» → выберите файл <code class="ext">.conf</code> (или «Вставить из буфера»).</li>
               <li>Включите туннель переключателем. В трее появится активное подключение.</li>
-              <li>Проверьте IP: откройте <code>2ip.ru</code> — должен показаться адрес вашего VPS.</li>
+              <li>Проверьте IP: откройте <code>2ip.ru</code>: должен показаться адрес вашего VPS.</li>
             </ol></div>
             <div class="os-body" data-os="android"><ol>
               <li>Установите <b id="osAndroidApp">AmneziaWG</b> из Google Play или со страницы релизов.</li>
@@ -357,10 +369,10 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
       <div>
         <div class="ad-label">Реклама</div>
         <h3>Не хочется арендовать VPS и возиться с настройкой? <em>Trust VPN</em> уже готов</h3>
-        <p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно — проверьте скорость до оплаты.</p>
+        <p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p>
       </div>
       <div class="ad-actions">
-        <a class="btn btn-acc" href="#" data-ad="bot" target="_blank" rel="noopener">Попробовать бесплатно →</a>
+        <a class="btn btn-acc" href="#" data-ad="bot" target="_blank" rel="noopener">Попробовать бесплатно</a>
         <a class="btn btn-ghost" href="#" data-ad="channel" target="_blank" rel="noopener">Telegram-канал с новостями</a>
       </div>
     </div>
@@ -370,11 +382,11 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
     <h2>Как настроить свой VPN за 5 минут</h2>
     <p class="sub">Понадобится только VPS с Ubuntu 22.04/24.04 (для AmneziaWG) или любой Linux-сервер (для обычного WireGuard) и доступ по SSH.</p>
     <div class="steps3">
-      <div class="mini-card"><span class="n">ШАГ 1</span><h3>Арендуйте VPS</h3><p>Подойдёт любой сервер за пределами РФ с публичным IPv4 — обычно 200–500 ₽ в месяц. Запишите IP-адрес и пароль root из письма хостера.</p></div>
+      <div class="mini-card"><span class="n">ШАГ 1</span><h3>Арендуйте VPS</h3><p>Подойдёт любой сервер за пределами РФ с публичным IPv4: обычно 200–500 ₽ в месяц. Запишите IP-адрес и пароль root из письма хостера.</p></div>
       <div class="mini-card"><span class="n">ШАГ 2</span><h3>Сгенерируйте конфиги</h3><p>Введите IP в генератор выше, выберите AmneziaWG и нажмите кнопку. Скопируйте серверный скрипт и скачайте клиентские <b>.conf</b>.</p></div>
       <div class="mini-card"><span class="n">ШАГ 3</span><h3>Запустите скрипт на VPS</h3><p>Подключитесь по SSH и выполните одну команду. Скрипт сам установит AmneziaWG, пропишет ключи, включит NAT и запустит сервис.</p></div>
       <div class="mini-card"><span class="n">ШАГ 4</span><h3>Подключите устройство</h3><p>Установите AmneziaWG (или WireGuard) на телефон или компьютер, импортируйте <b>.conf</b> или отсканируйте QR-код и включите туннель.</p></div>
-      <div class="mini-card"><span class="n">СОВЕТ 1</span><h3>Не работает UDP?</h3><p>Некоторые мобильные операторы и «белые списки» режут любой UDP, включая AmneziaWG. В этом случае нужен VLESS Reality или Hysteria2 — это как раз протоколы Trust VPN.</p></div>
+      <div class="mini-card"><span class="n">СОВЕТ 1</span><h3>Не работает UDP?</h3><p>Некоторые мобильные операторы и «белые списки» режут любой UDP, включая AmneziaWG. В этом случае нужен VLESS Reality или Hysteria2 - это как раз протоколы Trust VPN.</p></div>
       <div class="mini-card"><span class="n">СОВЕТ 2</span><h3>Безопасность</h3><p>Ключи генерируются только в вашем браузере. Не пересылайте .conf посторонним: файл даёт полный доступ к вашему VPN. Для нового устройства просто сгенерируйте новый конфиг.</p></div>
     </div>
     <div class="note-warn"><span>⚠</span><div>Генератор создаёт конфигурацию для <b>вашего собственного сервера</b>. Он не выдаёт бесплатные VPN-подписки и не подключает к чужим серверам. Устанавливая AmneziaWG, вы используете открытое ПО AmneziaVPN по его лицензии.</div></div>
@@ -384,17 +396,43 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
     <h2>Частые вопросы</h2>
     <div class="faq">
       <details open><summary>Это действительно бесплатно?</summary><div class="a">Да. Генератор работает полностью в браузере, без регистрации и серверов. Платить нужно только хостеру за аренду VPS, если у вас его ещё нет.</div></details>
-      <details><summary>Чем AmneziaWG отличается от WireGuard?</summary><div class="a">AmneziaWG — это WireGuard с добавлением случайных данных (обфускацией). Протокол выглядит для DPI как обычный шум и реже блокируется провайдерами. Клиентские приложения и конфиги почти одинаковые, поэтому в генераторе два режима.</div></details>
+      <details><summary>Чем AmneziaWG отличается от WireGuard?</summary><div class="a">AmneziaWG - это WireGuard с добавлением случайных данных (обфускацией). Протокол выглядит для DPI как обычный шум и реже блокируется провайдерами. Клиентские приложения и конфиги почти одинаковые, поэтому в генераторе два режима.</div></details>
       <details><summary>Почему не подключается на Android или Windows?</summary><div class="a">Проверьте: 1) скрипт на сервере выполнен без ошибок и сервис запущен; 2) порт открыт в фаерволе хостера (UDP); 3) IP в разделе «Endpoint» совпадает с адресом VPS; 4) у вас выбран тот же тип приложения (AmneziaWG для режима AmneziaWG, WireGuard для обычного режима).</div></details>
-      <details><summary>Работает ли это при «белых списках»?</summary><div class="a">Не всегда. «Белые списки» пропускают только определённые адреса, и обфускация UDP может не помочь. Для таких сетей надёжнее VLESS Reality / Hysteria2 на 443-м порту — например, через Trust VPN.</div></details>
-      <details><summary>Вы храните мои ключи?</summary><div class="a">Нет. Страница статическая: все ключи и конфиги создаются JavaScript-кодом на вашем устройстве. Их нет ни на одном сервере, и после перезагрузки страницы они исчезнут — сохраните файлы заранее.</div></details>
-      <details><summary>Сколько устройств можно подключить?</summary><div class="a">В генераторе до 10 устройств. Для каждого создаётся отдельная пара ключей и свой блок [Peer] на сервере. Если нужно больше — сгенерируйте ещё клиентов и добавьте их в конфиг тем же способом.</div></details>
+      <details><summary>Работает ли это при «белых списках»?</summary><div class="a">Не всегда. «Белые списки» пропускают только определённые адреса, и обфускация UDP может не помочь. Для таких сетей надёжнее VLESS Reality / Hysteria2 на 443-м порту: например, через Trust VPN.</div></details>
+      <details><summary>Вы храните мои ключи?</summary><div class="a">Нет. Страница статическая: все ключи и конфиги создаются JavaScript-кодом на вашем устройстве. Их нет ни на одном сервере, и после перезагрузки страницы они исчезнут: сохраните файлы заранее.</div></details>
+      <details><summary>Сколько устройств можно подключить?</summary><div class="a">В генераторе до 10 устройств. Для каждого создаётся отдельная пара ключей и свой блок [Peer] на сервере. Если нужно больше: сгенерируйте ещё клиентов и добавьте их в конфиг тем же способом.</div></details>
     </div>
+  </section>
+
+  <section id="guides" class="wrap section">
+    <h2>Гайды и инструкции</h2>
+    <p class="sub">Пошаговые руководства по настройке AmneziaWG и WireGuard: от аренды VPS до подключения на телефоне и компьютере.</p>
+    <div class="guides-grid">
+<a class="guide-card" href="chto-takoe-amneziawg.html"><b>Что такое AmneziaWG и зачем он нужен</b><span>Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут трафик от D…</span></a>
+<a class="guide-card" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение телефона или к…</span></a>
+<a class="guide-card" href="amneziawg-windows.html"><b>AmneziaWG на Windows: установка и подключение</b><span>Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, если подкл…</span></a>
+<a class="guide-card" href="amneziawg-android.html"><b>AmneziaWG на Android: установка и подключение</b><span>Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как проверить работ…</span></a>
+<a class="guide-card" href="amneziawg-ios.html"><b>AmneziaWG на iPhone и iPad (iOS)</b><span>Как установить AmneziaWG на iOS, импортировать конфиг из QR-кода или файла, включить VPN и исправить типичные ошибки на …</span></a>
+<a class="guide-card" href="amneziawg-macos.html"><b>AmneziaWG на macOS: установка и подключение</b><span>Инструкция для Mac: установка AmneziaWG или Amnezia VPN, импорт конфига, запуск туннеля и устранение типичных ошибок на …</span></a>
+<a class="guide-card" href="amneziawg-linux.html"><b>AmneziaWG на Linux: подключение из терминала</b><span>Как установить AmneziaWG на Linux (Ubuntu/Debian), положить конфиг в /etc/amnezia/amneziawg, поднять туннель через awg-q…</span></a>
+<a class="guide-card" href="wireguard-config-generator.html"><b>Генератор WireGuard-конфигов онлайн: инструкция</b><span>Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем отличается р…</span></a>
+<a class="guide-card" href="pochemu-ne-rabotaet-wireguard.html"><b>Почему WireGuard не работает в России и что делать</b><span>WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки WireGuard…</span></a>
+<a class="guide-card" href="belye-spiski-vpn.html"><b>Белые списки и VPN: что работает, а что нет</b><span>Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоколы выбират…</span></a>
+<a class="guide-card" href="amneziawg-ili-vless-reality.html"><b>AmneziaWG или VLESS Reality: что выбрать</b><span>Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что выбрать для…</span></a>
+<a class="guide-card" href="parametry-obfuskacii-amneziawg.html"><b>Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</b><span>Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и скорость и п…</span></a>
+<a class="guide-card" href="kakoy-vps-vybrat-dlya-vpn.html"><b>Какой VPS выбрать для своего VPN</b><span>Что важно учитывать при выборе VPS для личного VPN: расположение сервера, публичный IPv4, операционная система, канал, о…</span></a>
+<a class="guide-card" href="mtu-1280-wireguard.html"><b>MTU 1280 в WireGuard и AmneziaWG: зачем и как подобрать</b><span>Почему VPN подключается, но сайты не открываются, и как MTU 1280 решает проблемы с фрагментацией в WireGuard и AmneziaWG…</span></a>
+<a class="guide-card" href="sravnenie-protokolov-vpn.html"><b>WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение</b><span>Большая таблица и сравнение протоколов для обхода блокировок: скорость, устойчивость к DPI, сложность настройки, работа …</span></a>
+<a class="guide-card" href="kak-proverit-vpn-na-utechki.html"><b>Как проверить VPN на утечки IP и DNS</b><span>Проверяем VPN на утечки: реальный IP через WebRTC, DNS-резолверы, геолокация, IPv6 и время. Что делать, если VPN «палит»…</span></a>
+<a class="guide-card" href="kak-razdat-vpn-na-neskolko-ustroystv.html"><b>VPN на несколько устройств: телефон, ноутбук, роутер</b><span>Сколько устройств можно подключить к одному VPS, как создать отдельные конфиги для каждого, как настроить VPN на роутере…</span></a>
+<a class="guide-card" href="samostoyatelnyy-vpn-ili-trust-vpn.html"><b>Свой VPN на VPS или готовый сервис: что выбрать</b><span>Сравниваем самостоятельный VPN на VPS и готовый сервис Trust VPN: стоимость, время настройки, протоколы, работа в белых …</span></a>
+    </div>
+    <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="guides.html">Все руководства</a></p>
   </section>
 
   <div class="ad-sticky" id="stickyAd">
     <div class="in">
-      <span><b>Нужен готовый VPN без настройки?</b> Trust VPN — 3 дня бесплатно, VLESS Reality / Hysteria2.</span>
+      <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно, VLESS Reality / Hysteria2.</span>
       <a class="btn btn-acc btn-sm" href="#" data-ad="bot" target="_blank" rel="noopener">Открыть бота</a>
       <button class="x" type="button" aria-label="Закрыть" id="closeSticky">×</button>
     </div>
@@ -402,7 +440,7 @@ PersistentKeepalive = <span class="c-val">25</span></pre>
 
   <footer>
     <div class="wrap in">
-      <span>© 2026 WG-Мастер — бесплатный генератор конфигов AmneziaWG / WireGuard. Проект носит информационный характер.</span>
+      <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard. Проект носит информационный характер.</span>
       <span><a href="#" data-ad="channel" target="_blank" rel="noopener" style="color:var(--muted)">Наш Telegram-канал</a></span>
     </div>
   </footer>
@@ -2717,8 +2755,8 @@ var qrcode = function() {
 
   // ===== Настройки рекламы и ссылок (меняются в одном месте) =====
   var CONFIG = {
-    botUrl: 'https://t.me/trust_vpn_robot?start=wg_master',
-    channelUrl: 'https://t.me/trust_vpn_robot?start=wg_master_channel'
+    botUrl: 'https://t.me/trust_vpn_robot?start=seo',
+    channelUrl: 'https://t.me/trust_vpn_robot?start=seo'
   };
 
   // подставляем рекламные ссылки
@@ -2908,7 +2946,7 @@ var qrcode = function() {
   function render(out, data) {
     $('installScript').textContent = out.script;
     $('serverHint').innerHTML = out.mode === 'awg'
-      ? 'Выполните на сервере: <code>sudo bash install.sh</code>. Скрипт поддерживает Ubuntu 22.04/24.04. Если появится ошибка установки — выберите режим WireGuard (работает на любом Linux).'
+      ? 'Выполните на сервере: <code>sudo bash install.sh</code>. Скрипт поддерживает Ubuntu 22.04/24.04. Если появится ошибка установки: выберите режим WireGuard (работает на любом Linux).'
       : 'Выполните на сервере: <code>sudo bash install.sh</code>. Подходит для Ubuntu и Debian.';
 
     // приложения и подсказки под выбранный режим
@@ -3004,7 +3042,7 @@ var qrcode = function() {
     if (!host) return showError('Укажите IP-адрес или домен вашего сервера (например, 203.0.113.10).');
     if (!validHost(host)) return showError('IP или домен указан неверно. Пример: 203.0.113.10 или vpn.example.com');
     if (!(port >= 1 && port <= 65535)) return showError('Порт должен быть числом от 1 до 65535.');
-    if (!(count >= 1 && count <= 10)) return showError('Количество устройств — от 1 до 10.');
+    if (!(count >= 1 && count <= 10)) return showError('Количество устройств: от 1 до 10.');
     if (!validSubnet(subnet)) return showError('Подсеть указана неверно. Пример: 10.66.66 (без .0/24).');
     if (!(mtu >= 576 && mtu <= 1500)) return showError('MTU должен быть от 576 до 1500. Рекомендуем 1280.');
 

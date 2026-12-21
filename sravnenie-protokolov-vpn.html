@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение протоколов VPN: WireGuard, AmneziaWG, VLESS Reality, Hysteria2, OpenVPN | WG-Мастер</title>
+<meta name="description" content="Большая таблица и сравнение протоколов для обхода блокировок: скорость, устойчивость к DPI, сложность настройки, работа в белых списках и на мобильных сетях.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/sravnenie-protokolov-vpn.html">
+<meta property="og:title" content="Сравнение протоколов VPN: WireGuard, AmneziaWG, VLESS Reality, Hysteria2, OpenVPN">
+<meta property="og:description" content="Большая таблица и сравнение протоколов для обхода блокировок: скорость, устойчивость к DPI, сложность настройки, работа в белых списках и на мобильных сетях.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/sravnenie-protokolov-vpn.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение", "description": "Большая таблица и сравнение протоколов для обхода блокировок: скорость, устойчивость к DPI, сложность настройки, работа в белых списках и на мобильных сетях.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/sravnenie-protokolov-vpn.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение", "item": "https://staxbern.github.io/wg-master/sravnenie-protokolov-vpn.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой протокол самый быстрый?", "acceptedAnswer": {"@type": "Answer", "text": "На стабильном канале: WireGuard/AmneziaWG и Hysteria2. VLESS Reality тоже близок к ним, особенно с BBR."}}, {"@type": "Question", "name": "Какой протокол сложнее всего заблокировать?", "acceptedAnswer": {"@type": "Answer", "text": "VLESS Reality: его трафик неотличим от обычного HTTPS к крупному сайту."}}, {"@type": "Question", "name": "Можно ли использовать несколько протоколов на одном сервере?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это обычная практика: например, VLESS Reality на 443-м порту и AmneziaWG на UDP."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение</div>
+  <article>
+    <h1>WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение</h1>
+    <p class="lead">Выбор протокола зависит от того, как ваша сеть ограничивает трафик. Ниже: короткое сравнение по ключевым параметрам.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Таблица сравнения</h2>
+<div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:14px'><thead><tr><th style='text-align:left;padding:8px;border-bottom:1px solid rgba(148,163,184,.3)'>Протокол</th><th style='text-align:left;padding:8px'>Транспорт</th><th style='text-align:left;padding:8px'>Скорость</th><th style='text-align:left;padding:8px'>Устойчивость к DPI</th><th style='text-align:left;padding:8px'>Белые списки</th></tr></thead><tbody><tr><td style='padding:8px'><b>WireGuard</b></td><td style='padding:8px'>UDP</td><td style='padding:8px'>Высокая</td><td style='padding:8px'>Низкая: узнаваемая сигнатура</td><td style='padding:8px'>Нет</td></tr><tr><td style='padding:8px'><b>AmneziaWG</b></td><td style='padding:8px'>UDP</td><td style='padding:8px'>Высокая</td><td style='padding:8px'>Средняя: обфускация пакетов</td><td style='padding:8px'>Обычно нет</td></tr><tr><td style='padding:8px'><b>VLESS Reality</b></td><td style='padding:8px'>TCP 443</td><td style='padding:8px'>Высокая</td><td style='padding:8px'>Высокая: маскировка под HTTPS</td><td style='padding:8px'>Часто да</td></tr><tr><td style='padding:8px'><b>Hysteria2</b></td><td style='padding:8px'>QUIC/UDP</td><td style='padding:8px'>Очень высокая</td><td style='padding:8px'>Средняя/высокая</td><td style='padding:8px'>Зависит от сети</td></tr><tr><td style='padding:8px'><b>OpenVPN</b></td><td style='padding:8px'>UDP/TCP</td><td style='padding:8px'>Средняя</td><td style='padding:8px'>Низкая</td><td style='padding:8px'>Нет</td></tr></tbody></table></div>
+<h2 id="s2">WireGuard</h2>
+<p>Эталон скорости и простоты. Идеален для собственного сервера, пока провайдер не начал его блокировать. В большинстве случаев именно с него начинают, а потом переходят на AmneziaWG.</p>
+<h2 id="s3">AmneziaWG</h2>
+<p>Тот же WireGuard, но с обфускацией. Лучший выбор, если провайдер блокирует WireGuard по сигнатуре, но не трогает UDP. Настраивается за 5 минут через <a href='index.html#generator'>генератор WG-Мастер</a>.</p>
+<h2 id="s4">VLESS Reality</h2>
+<p>Протокол на базе Xray, который маскирует трафик под HTTPS-соединение с крупным сайтом. Сложнее в настройке, но именно он чаще всего работает в сетях с белыми списками и на мобильных операторах. Нужен сервер с 443-м портом.</p>
+<h2 id="s5">Hysteria2</h2>
+<p>Работает поверх QUIC и создан для быстрых, но нестабильных каналов. Хорошо показывает себя там, где UDP не заблокирован. Может быть отличным дополнением к VLESS Reality.</p>
+<h2 id="s6">OpenVPN</h2>
+<p>Проверенный временем протокол, но медленнее и заметнее для DPI. Для обхода современных блокировок подходит плохо; его стоит рассматривать только для корпоративных задач.</p>
+<h2 id="s7">Что выбрать под вашу сеть</h2>
+<ul><li>Домашний интернет без жёстких ограничений: WireGuard или AmneziaWG.</li><li>Провайдер блокирует WireGuard: AmneziaWG.</li><li>Мобильный интернет или белые списки: VLESS Reality.</li><li>Нужна максимальная скорость на нестабильном канале: Hysteria2.</li><li>Не хочется поднимать сервер: готовый сервис, например Trust VPN.</li></ul>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Какой протокол самый быстрый?</summary><div class="a">На стабильном канале: WireGuard/AmneziaWG и Hysteria2. VLESS Reality тоже близок к ним, особенно с BBR.</div></details><details><summary>Какой протокол сложнее всего заблокировать?</summary><div class="a">VLESS Reality: его трафик неотличим от обычного HTTPS к крупному сайту.</div></details><details><summary>Можно ли использовать несколько протоколов на одном сервере?</summary><div class="a">Да, это обычная практика: например, VLESS Reality на 443-м порту и AmneziaWG на UDP.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="amneziawg-ili-vless-reality.html"><b>AmneziaWG или VLESS Reality: что выбрать</b><span>Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что в…</span></a>
+<a class="rel" href="belye-spiski-vpn.html"><b>Белые списки и VPN: что работает, а что нет</b><span>Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоко…</span></a>
+<a class="rel" href="pochemu-ne-rabotaet-wireguard.html"><b>Почему WireGuard не работает в России и что делать</b><span>WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

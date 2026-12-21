@@ -1,49 +1,70 @@
-# WG-Мастер
+# WG-Мастер: генератор конфигов AmneziaWG и WireGuard
 
-Бесплатный генератор конфигов **AmneziaWG** и **WireGuard** для своего VPS.
-Один HTML-файл, без бэкенда и регистрации: ключи считаются прямо в браузере
-и никуда не отправляются.
+**Открыть онлайн: [staxbern.github.io/wg-master](https://staxbern.github.io/wg-master/)**
 
-## Что делает
+Бесплатный генератор конфигов **AmneziaWG** и **WireGuard** для своего VPS: ключи, готовый скрипт установки, клиентские `.conf` и QR-коды. Один HTML-файл, без бэкенда и регистрации: ключи считаются прямо в браузере и никуда не отправляются.
 
-- генерирует ключи X25519 (Curve25519) и пресшеред-ключи;
-- собирает серверный конфиг и скрипт `install.sh` (Ubuntu 22.04/24.04 для
-  AmneziaWG, любой Linux для WireGuard): установка пакетов, NAT, автозапуск;
-- выпускает до 10 клиентских `.conf` с QR-кодами для импорта с телефона;
-- подбирает случайные параметры обфускации AmneziaWG (`Jc/Jmin/Jmax/S1/S2/H1–H4`);
-- показывает пошаговые инструкции для Windows, Android, iOS, macOS и Linux.
+> **Реклама.** Не хотите арендовать VPS и настраивать сервер вручную? Попробуйте **[Trust VPN](https://t.me/trust_vpn_robot?start=seo)**: 40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, **3 дня бесплатно**.
+
+## Что умеет
+
+- генерирует ключи X25519 (Curve25519), пресшеред-ключи и до 10 клиентских конфигов;
+- собирает серверный конфиг и `install.sh` для Ubuntu 22.04/24.04 (AmneziaWG) или любого Linux (WireGuard): пакеты, NAT, автозапуск;
+- подбирает случайные параметры обфускации AmneziaWG (`Jc`, `Jmin`, `Jmax`, `S1`, `S2`, `H1–H4`);
+- рисует QR-коды для импорта на телефон;
+- работает офлайн: скачайте [`wg-master.html`](https://staxbern.github.io/wg-master/wg-master.html) и открывайте двойным кликом;
+- поддерживает Windows, Android, iOS, macOS и Linux: с пошаговыми подсказками для каждой ОС.
+
+## Гайды
+
+На сайте собраны подробные инструкции:
+
+- [Как настроить AmneziaWG на VPS за 5 минут](https://staxbern.github.io/wg-master/guides.htmlkak-nastroit-amneziawg-na-vps.html)
+- [AmneziaWG на Windows](https://staxbern.github.io/wg-master/guides.htmlamneziawg-windows.html) · [Android](https://staxbern.github.io/wg-master/guides.htmlamneziawg-android.html) · [iOS](https://staxbern.github.io/wg-master/guides.htmlamneziawg-ios.html) · [macOS](https://staxbern.github.io/wg-master/guides.htmlamneziawg-macos.html) · [Linux](https://staxbern.github.io/wg-master/guides.htmlamneziawg-linux.html)
+- [Почему WireGuard не работает в России](https://staxbern.github.io/wg-master/guides.htmlpochemu-ne-rabotaet-wireguard.html)
+- [Белые списки и VPN: что работает](https://staxbern.github.io/wg-master/guides.htmlbelye-spiski-vpn.html)
+- [AmneziaWG или VLESS Reality](https://staxbern.github.io/wg-master/guides.htmlamneziawg-ili-vless-reality.html)
+- [Все гайды](https://staxbern.github.io/wg-master/guides.html)
 
 ## Как открыть
 
-- Онлайн: `index.html` на любом статическом хостинге (GitHub Pages и т.п.).
-- Офлайн: скачайте `wg-master.html` и откройте двойным кликом — интернет не нужен.
+- Онлайн: [staxbern.github.io/wg-master](https://staxbern.github.io/wg-master/)
+- Офлайн: скачайте `wg-master.html` со страницы генератора или из этого репозитория.
 
-## Реклама
+## Реклама и интеграции
 
-Все рекламные ссылки собраны в одном месте — в начале скрипта `app.html`:
+Все рекламные ссылки собраны в одном месте: в начале скрипта `src/app.html`:
 
 ```js
 var CONFIG = {
-  botUrl: 'https://t.me/trust_vpn_robot?start=wg_master',
-  channelUrl: 'https://t.me/trust_vpn_robot?start=wg_master_channel'
+  botUrl: 'https://t.me/trust_vpn_robot?start=seo',
+  channelUrl: 'https://t.me/trust_vpn_robot?start=seo'
 };
 ```
 
-Ссылки подставляются во все блоки с атрибутом `data-ad="bot"` или `data-ad="channel"`:
-кнопка в шапке, большой блок после генератора, закреплённая плашка снизу и футер.
+На каждой странице сайта есть блоки Trust VPN: кнопка в шапке, баннер после генератора или статьи, закреплённая плашка снизу и футер.
 
 ## Сборка
 
-`src/app.html` — исходник со ссылками на `vendor/nacl-fast.min.js` (TweetNaCl,
-public domain) и `vendor/qrcode.js` (qrcode-generator, MIT, Kazuhiko Arase).
-`dist/index.html` и `dist/wg-master.html` — те же файлы со встроенными
-библиотеками (полностью автономны).
+```bash
+python3 sitegen/build.py   # пересобирает гайды, sitemap, robots.txt, llms.txt в dist/
+```
+
+- `src/app.html`: исходник генератора (ссылки на `vendor/nacl-fast.min.js` и `vendor/qrcode.js`);
+- `sitegen/content_part1.py`, `sitegen/content_part2.py`: тексты гайдов;
+- `sitegen/build.py`: генератор статических страниц, JSON-LD, sitemap и т.д.;
+- `dist/`: готовый сайт для GitHub Pages (все библиотеки встроены).
 
 ## Ограничения
 
-- Скрипт установки AmneziaWG рассчитан на Ubuntu 22.04/24.04 (официальный PPA
-  `ppa:amnezia/ppa`). Для Debian или других систем используйте режим WireGuard.
-- Генератор не выдаёт VPN-подписки и не подключает к чужим серверам: он
-  настраивает только ваш собственный VPS.
-- В сетях с «белыми списками» UDP-протоколы (WireGuard/AmneziaWG) могут не
-  работать — там нужны VLESS Reality или Hysteria2.
+- Скрипт установки AmneziaWG рассчитан на Ubuntu 22.04/24.04 (официальный PPA `ppa:amnezia/ppa`). Для Debian и других систем используйте режим WireGuard.
+- Генератор настраивает только ваш собственный VPS и не выдаёт VPN-подписки.
+- В сетях с «белыми списками» UDP-протоколы (WireGuard/AmneziaWG) могут не работать: там нужны VLESS Reality или Hysteria2.
+
+## Лицензия
+
+MIT. Встроенные библиотеки: TweetNaCl (public domain), qrcode-generator (MIT, Kazuhiko Arase).
+
+---
+
+> **Реклама.** [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN за минуту: VLESS Reality, Hysteria2, 40+ серверов, 3 дня бесплатно.

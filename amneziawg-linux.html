@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaWG на Linux: установка клиента и подключение из терминала | WG-Мастер</title>
+<meta name="description" content="Как установить AmneziaWG на Linux (Ubuntu/Debian), положить конфиг в /etc/amnezia/amneziawg, поднять туннель через awg-quick и проверить подключение.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/amneziawg-linux.html">
+<meta property="og:title" content="AmneziaWG на Linux: установка клиента и подключение из терминала">
+<meta property="og:description" content="Как установить AmneziaWG на Linux (Ubuntu/Debian), положить конфиг в /etc/amnezia/amneziawg, поднять туннель через awg-quick и проверить подключение.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/amneziawg-linux.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AmneziaWG на Linux: подключение из терминала", "description": "Как установить AmneziaWG на Linux (Ubuntu/Debian), положить конфиг в /etc/amnezia/amneziawg, поднять туннель через awg-quick и проверить подключение.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/amneziawg-linux.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "AmneziaWG на Linux: подключение из терминала", "item": "https://staxbern.github.io/wg-master/amneziawg-linux.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли использовать на Linux графический клиент?", "acceptedAnswer": {"@type": "Answer", "text": "Да, существует AmneziaVPN с поддержкой Linux, но для сервера или домашнего ПК часто проще и надёжнее awg-quick."}}, {"@type": "Question", "name": "Подходит ли инструкция для Debian?", "acceptedAnswer": {"@type": "Answer", "text": "Для Debian используйте режим WireGuard в генераторе: он работает через пакет wireguard и wg-quick."}}, {"@type": "Question", "name": "Как остановить VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Команда <code>sudo awg-quick down awg0</code>, а для автозапуска: <code>sudo systemctl disable --now awg-quick@awg0</code>."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>AmneziaWG на Linux: подключение из терминала</div>
+  <article>
+    <h1>AmneziaWG на Linux: подключение из терминала</h1>
+    <p class="lead">Linux-клиенту не нужен графический интерфейс: достаточно пакета amneziawg-tools, конфига и одной команды awg-quick.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Что понадобится</h2>
+<ul><li>ПК или ноутбук на Ubuntu 22.04/24.04 (для других дистрибутивов: сборка из исходников или режим WireGuard).</li><li>Клиентский .conf из <a href='index.html#generator'>генератора WG-Мастер</a>.</li><li>Права sudo.</li></ul>
+<h2 id="s2">Установка AmneziaWG</h2>
+<p>Для Ubuntu выполните:</p><p><code>sudo add-apt-repository ppa:amnezia/ppa</code><br><code>sudo apt update</code><br><code>sudo apt install amneziawg amneziawg-tools</code></p><p>Для обычного WireGuard используется пакет <code>wireguard</code> и утилита wg-quick.</p>
+<h2 id="s3">Настройка подключения</h2>
+<p>Сохраните клиентский конфиг в файл:</p><p><code>sudo nano /etc/amnezia/amneziawg/awg0.conf</code></p><p>Вставьте содержимое .conf, сохраните файл и ограничьте доступ:</p><p><code>sudo chmod 600 /etc/amnezia/amneziawg/awg0.conf</code></p><p>Для обычного WireGuard путь будет <code>/etc/wireguard/wg0.conf</code>, а вместо awg-quick используется wg-quick.</p>
+<h2 id="s4">Запуск и проверка</h2>
+<p>Поднимите туннель:</p><p><code>sudo awg-quick up awg0</code></p><p>Проверьте IP командой <code>curl 2ip.ru</code>: он должен совпасть с адресом VPS. Чтобы VPN запускался автоматически после перезагрузки:</p><p><code>sudo systemctl enable --now awg-quick@awg0</code></p>
+<h2 id="s5">Если подключение не поднимается</h2>
+<p><b>Ошибка «Operation not permitted».</b> Запускайте команды с sudo.</p><p><b>Нет пакета amneziawg.</b> Убедитесь, что у вас Ubuntu 22.04/24.04 и репозиторий PPA подключился без ошибок. На других системах проще использовать обычный WireGuard.</p><p><b>Туннель поднялся, но интернета нет.</b> Проверьте DNS в конфиге и попробуйте уменьшить MTU до 1280, перегенерировав конфиг.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Можно ли использовать на Linux графический клиент?</summary><div class="a">Да, существует AmneziaVPN с поддержкой Linux, но для сервера или домашнего ПК часто проще и надёжнее awg-quick.</div></details><details><summary>Подходит ли инструкция для Debian?</summary><div class="a">Для Debian используйте режим WireGuard в генераторе: он работает через пакет wireguard и wg-quick.</div></details><details><summary>Как остановить VPN?</summary><div class="a">Команда &lt;code&gt;sudo awg-quick down awg0&lt;/code&gt;, а для автозапуска: &lt;code&gt;sudo systemctl disable --now awg-quick@awg0&lt;/code&gt;.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение теле…</span></a>
+<a class="rel" href="amneziawg-macos.html"><b>AmneziaWG на macOS: установка и подключение</b><span>Инструкция для Mac: установка AmneziaWG или Amnezia VPN, импорт конфига, запуск туннеля и устранение типичных …</span></a>
+<a class="rel" href="wireguard-config-generator.html"><b>Генератор WireGuard-конфигов онлайн: инструкция</b><span>Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем от…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

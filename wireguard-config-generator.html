@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор WireGuard-конфигов онлайн: как пользоваться | WG-Мастер</title>
+<meta name="description" content="Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем отличается режим WireGuard от AmneziaWG.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/wireguard-config-generator.html">
+<meta property="og:title" content="Генератор WireGuard-конфигов онлайн: как пользоваться">
+<meta property="og:description" content="Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем отличается режим WireGuard от AmneziaWG.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/wireguard-config-generator.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Генератор WireGuard-конфигов онлайн: инструкция", "description": "Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем отличается режим WireGuard от AmneziaWG.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/wireguard-config-generator.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Генератор WireGuard-конфигов онлайн: инструкция", "item": "https://staxbern.github.io/wg-master/wireguard-config-generator.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Генератор бесплатный?", "acceptedAnswer": {"@type": "Answer", "text": "Да, полностью. Платить нужно только за VPS, если у вас его нет."}}, {"@type": "Question", "name": "Можно ли сгенерировать конфиги для роутера?", "acceptedAnswer": {"@type": "Answer", "text": "Да, клиентский .conf подходит для роутеров с поддержкой WireGuard/AmneziaWG, если импортировать его в веб-интерфейс."}}, {"@type": "Question", "name": "Хранятся ли мои ключи на сайте?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Сайт статический, все ключи создаются JavaScript в вашем браузере."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Генератор WireGuard-конфигов онлайн: инструкция</div>
+  <article>
+    <h1>Генератор WireGuard-конфигов онлайн: инструкция</h1>
+    <p class="lead">Генератор WG-Мастер создаёт полный комплект для собственного VPN: ключи, серверный скрипт установки, клиентские конфиги и QR-коды. Всё: в браузере, без регистрации.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Что генерирует WG-Мастер</h2>
+<ul><li><b>Ключи X25519.</b> Приватный и публичный ключ сервера, отдельная пара для каждого устройства и пресшеред-ключи (PSK).</li><li><b>Серверный конфиг и install.sh.</b> Готовый скрипт для Ubuntu/Debian: установка WireGuard или AmneziaWG, запись конфигурации, включение форвардинга и NAT, открытие порта и запуск сервиса.</li><li><b>Клиентские .conf.</b> До 10 файлов с уникальными адресами из вашей подсети (например, 10.66.66.2/32).</li><li><b>QR-коды.</b> Чтобы импортировать конфиг на телефон за секунду.</li></ul>
+<h2 id="s2">Какие данные нужны</h2>
+<p>Главное: IP-адрес или домен вашего VPS. Остальные поля имеют значения по умолчанию: порт 51820, подсеть 10.66.66.0, DNS 1.1.1.1 и 8.8.8.8, MTU 1280.</p><p>Если в сети провайдера есть проблемы с UDP, нажмите «случайный» рядом с портом: иногда нетипичный порт помогает обойти простые фильтры. Для мобильных сетей оставляйте MTU 1280: это снижает риск фрагментации.</p>
+<h2 id="s3">WireGuard или AmneziaWG</h2>
+<p>Режим <b>WireGuard</b> подходит, если провайдер не мешает UDP и вам нужна максимальная совместимость с официальными клиентами WireGuard. Установка идёт на любой Linux с пакетом wireguard.</p><p>Режим <b>AmneziaWG</b> добавляет к конфигу параметры обфускации Jc, Jmin, Jmax, S1, S2 и H1–H4. Пакеты перестают быть похожи на WireGuard, и провайдеру сложнее заблокировать соединение по сигнатуре. Для Ubuntu 22.04/24.04 скрипт сам подключает официальный репозиторий Amnezia.</p>
+<h2 id="s4">Как проверить готовый конфиг</h2>
+<p>В клиентском файле должны быть три обязательные секции: <code>[Interface]</code> с вашим приватным ключом и адресом, <code>[Peer]</code> с публичным ключом сервера, пресшеред-ключом и строкой <code>Endpoint = IP:порт</code>. В серверном конфиге напротив каждого устройства должен быть блок <code>[Peer]</code> с публичным ключом клиента и адресом <code>/32</code>.</p><p>Генератор гарантирует, что публичные ключи соответствуют приватным, а пресшеред-ключи совпадают на обеих сторонах. Проверить соответствие IP и порта в строке Endpoint с вашим VPS нужно самостоятельно.</p>
+<h2 id="s5">Безопасность</h2>
+<p>Все вычисления происходят локально в браузере: страница не отправляет ключи на сервер и не сохраняет их. После закрытия вкладки данные исчезнут, поэтому сразу сохраните скачанные файлы. Не передавайте .conf третьим лицам: он даёт полный доступ к вашему VPN.</p>
+<h2 id="s6">Что делать после генерации</h2>
+<p>Скопируйте install.sh на сервер и выполните <code>sudo bash install.sh</code>. Затем установите клиент на устройство и импортируйте .conf. Пошаговые инструкции для каждой ОС собраны в <a href='index.html'>разделе гайдов</a>.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Генератор бесплатный?</summary><div class="a">Да, полностью. Платить нужно только за VPS, если у вас его нет.</div></details><details><summary>Можно ли сгенерировать конфиги для роутера?</summary><div class="a">Да, клиентский .conf подходит для роутеров с поддержкой WireGuard/AmneziaWG, если импортировать его в веб-интерфейс.</div></details><details><summary>Хранятся ли мои ключи на сайте?</summary><div class="a">Нет. Сайт статический, все ключи создаются JavaScript в вашем браузере.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение теле…</span></a>
+<a class="rel" href="parametry-obfuskacii-amneziawg.html"><b>Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</b><span>Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и ск…</span></a>
+<a class="rel" href="amneziawg-windows.html"><b>AmneziaWG на Windows: установка и подключение</b><span>Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, …</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

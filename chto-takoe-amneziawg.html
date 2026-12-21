@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что такое AmneziaWG и как работает обфускация WireGuard | WG-Мастер</title>
+<meta name="description" content="Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут трафик от DPI и когда этого недостаточно.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/chto-takoe-amneziawg.html">
+<meta property="og:title" content="Что такое AmneziaWG и как работает обфускация WireGuard">
+<meta property="og:description" content="Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут трафик от DPI и когда этого недостаточно.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/chto-takoe-amneziawg.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Что такое AmneziaWG и зачем он нужен", "description": "Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут трафик от DPI и когда этого недостаточно.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/chto-takoe-amneziawg.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Что такое AmneziaWG и зачем он нужен", "item": "https://staxbern.github.io/wg-master/chto-takoe-amneziawg.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AmneziaWG - это отдельный VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это протокол и набор клиентов. Сервером выступает ваш VPS, который вы настраиваете сами, либо готовый сервис, использующий AWG."}}, {"@type": "Question", "name": "Насколько быстрый AmneziaWG?", "acceptedAnswer": {"@type": "Answer", "text": "По скорости он практически не уступает WireGuard: обфускация добавляет немного служебных байтов, но не меняет ядро шифрования."}}, {"@type": "Question", "name": "Нужны ли специальные знания?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Генератор сам создаёт ключи, конфиги и скрипт установки: от вас нужен только IP сервера и пара команд в SSH."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Что такое AmneziaWG и зачем он нужен</div>
+  <article>
+    <h1>Что такое AmneziaWG и зачем он нужен</h1>
+    <p class="lead">AmneziaWG - это протокол WireGuard с обфускацией: пакеты выглядят для систем глубокой проверки трафика (DPI) не как WireGuard, а как случайный шум. Разбираем, как это работает и кому подходит.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Почему обычный WireGuard перестал работать</h2>
+<p>WireGuard: быстрый и простой VPN-протокол, но у него есть узнаваемая структура пакетов: фиксированные размеры handshake-сообщений и характерные заголовки. Провайдеры и системы DPI научились определять WireGuard по этим признакам и блокировать соединение: иногда полностью, иногда после нескольких секунд работы.</p><p>AmneziaWG (AWG): форк WireGuard из проекта Amnezia. Он оставляет ту же криптографию и скорость, но добавляет в handshake случайные данные, поэтому сигнатура протокола перестаёт быть узнаваемой.</p>
+<h2 id="s2">Что именно меняет AmneziaWG</h2>
+<ul><li><b>Jc, Jmin, Jmax</b>: количество и размеры «мусорных» пакетов, которые отправляются перед handshake.</li><li><b>S1, S2</b>: добавочные случайные байты к handshake-пакетам инициирующей и отвечающей стороны.</li><li><b>H1–H4</b>: собственные значения заголовков пакетов вместо стандартных типов WireGuard.</li></ul><p>Все параметры должны совпадать на сервере и клиенте. В <a href='index.html#generator'>генераторе WG-Мастер</a> они подбираются случайно и одинаково прописываются в серверный и клиентские конфиги: вручную сверять числа не нужно.</p>
+<h2 id="s3">AmneziaWG и WireGuard: что общего</h2>
+<p>Ключи, пресшеред-ключи, адресация и принцип работы остаются такими же, как в WireGuard. Поэтому AmneziaWG поддерживают отдельные приложения AmneziaWG для Windows, Android, iOS, macOS и Linux, а также клиент Amnezia VPN. Конфиги почти идентичны: в режиме AmneziaWG в секцию <code>[Interface]</code> добавляются шесть строк с параметрами обфускации.</p>
+<h2 id="s4">Когда AmneziaWG помогает, а когда нет</h2>
+<p>AmneziaWG хорошо работает там, где провайдер блокирует именно WireGuard по сигнатуре, но пропускает UDP-трафик. Если же у вас «белые списки»: режим, в котором разрешены только определённые адреса и порты,: обфускация UDP может не помочь. В таких сетях надёжнее протоколы поверх TCP/TLS, например VLESS Reality или Hysteria2 на порту 443.</p><p>Подробнее о разнице подходов: в статье <a href='amneziawg-ili-vless-reality.html'>«AmneziaWG или VLESS Reality»</a>.</p>
+<h2 id="s5">Как проверить, что AmneziaWG работает</h2>
+<p>Подключите устройство и откройте сайт проверки IP: адрес должен смениться на IP вашего VPS. Затем проверьте скорость и стабильность: если соединение рвётся через 5–30 секунд после подключения, вероятно, DPI всё же блокирует UDP или мешает MTU. Попробуйте уменьшить MTU до 1280 в генераторе и перегенерировать конфиги.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>AmneziaWG - это отдельный VPN?</summary><div class="a">Нет. Это протокол и набор клиентов. Сервером выступает ваш VPS, который вы настраиваете сами, либо готовый сервис, использующий AWG.</div></details><details><summary>Насколько быстрый AmneziaWG?</summary><div class="a">По скорости он практически не уступает WireGuard: обфускация добавляет немного служебных байтов, но не меняет ядро шифрования.</div></details><details><summary>Нужны ли специальные знания?</summary><div class="a">Нет. Генератор сам создаёт ключи, конфиги и скрипт установки: от вас нужен только IP сервера и пара команд в SSH.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение теле…</span></a>
+<a class="rel" href="amneziawg-ili-vless-reality.html"><b>AmneziaWG или VLESS Reality: что выбрать</b><span>Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что в…</span></a>
+<a class="rel" href="parametry-obfuskacii-amneziawg.html"><b>Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</b><span>Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и ск…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

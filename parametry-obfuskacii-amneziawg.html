@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Параметры обфускации AmneziaWG: Jc, Jmin, Jmax, S1, S2, H1–H4 | WG-Мастер</title>
+<meta name="description" content="Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и скорость и почему их нужно подбирать случайно.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/parametry-obfuskacii-amneziawg.html">
+<meta property="og:title" content="Параметры обфускации AmneziaWG: Jc, Jmin, Jmax, S1, S2, H1–H4">
+<meta property="og:description" content="Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и скорость и почему их нужно подбирать случайно.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/parametry-obfuskacii-amneziawg.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4", "description": "Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и скорость и почему их нужно подбирать случайно.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/parametry-obfuskacii-amneziawg.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4", "item": "https://staxbern.github.io/wg-master/parametry-obfuskacii-amneziawg.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужно ли знать значения параметров наизусть?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. При генерации конфигов они подставляются автоматически. Важно лишь не смешивать файлы от разных генераций."}}, {"@type": "Question", "name": "Влияют ли параметры на скорость?", "acceptedAnswer": {"@type": "Answer", "text": "Служебные пакеты добавляют немного трафика, но на реальную скорость в основном влияют канал, MTU и загрузка сервера."}}, {"@type": "Question", "name": "Можно ли использовать одинаковые параметры на нескольких серверах?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, но лучше генерировать разные: так трафик сложнее сгруппировать и заблокировать."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</div>
+  <article>
+    <h1>Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4</h1>
+    <p class="lead">Эти шесть строк в конфиге превращают WireGuard в AmneziaWG. Разбираем, за что отвечает каждый параметр и как не сломать подключение.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Зачем нужны параметры обфускации</h2>
+<p>Обычный WireGuard легко узнать по структуре пакетов. AmneziaWG добавляет в handshake случайные данные и меняет заголовки, поэтому DPI перестаёт видеть знакомую сигнатуру. Все параметры должны совпадать на сервере и клиенте: иначе handshake не пройдёт.</p>
+<h2 id="s2">Jc, Jmin, Jmax: мусорные пакеты</h2>
+<p><b>Jc</b>: сколько случайных пакетов отправить перед handshake. <b>Jmin</b> и <b>Jmax</b>: минимальный и максимальный размер этих пакетов в байтах. Чем больше значения, тем сильнее трафик похож на случайный шум, но тем выше накладные расходы. Разумный диапазон: Jc 4–8, Jmin 30–50, Jmax на 30–70 больше Jmin.</p>
+<h2 id="s3">S1 и S2: добавка к handshake</h2>
+<p><b>S1</b> и <b>S2</b>: количество случайных байтов, которые добавляются к пакетам инициирующей и отвечающей стороны. Это сдвигает размеры handshake-пакетов, чтобы они не совпадали с эталонными значениями WireGuard. Обычно достаточно значений в диапазоне 20–120.</p>
+<h2 id="s4">H1–H4: заголовки пакетов</h2>
+<p>Четыре типа сообщений handshake в WireGuard имеют фиксированные числовые заголовки. Параметры <b>H1</b>, <b>H2</b>, <b>H3</b>, <b>H4</b> заменяют их на случайные числа. Значения должны быть уникальными и находиться в пределах допустимого диапазона (обычно от 1 до 2 147 483 647).</p>
+<h2 id="s5">Почему лучше генерировать случайно</h2>
+<p>Если использовать одинаковые параметры у тысяч пользователей, DPI может вычислить их по статистике. В <a href='index.html#generator'>генераторе WG-Мастер</a> значения Jc, Jmin, Jmax, S1, S2 и H1–H4 выбираются случайно для каждого сервера и одинаково записываются во все конфиги. Это не гарантирует 100% обход, но усложняет обнаружение.</p>
+<h2 id="s6">Что делать, если с параметрами не подключается</h2>
+<p>Проверьте, что конфиги сервера и клиента созданы в одном запуске генератора. Не редактируйте параметры вручную в одном файле. Если соединение есть, но нестабильно, попробуйте сгенерировать новые значения и уменьшить MTU до 1280.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Нужно ли знать значения параметров наизусть?</summary><div class="a">Нет. При генерации конфигов они подставляются автоматически. Важно лишь не смешивать файлы от разных генераций.</div></details><details><summary>Влияют ли параметры на скорость?</summary><div class="a">Служебные пакеты добавляют немного трафика, но на реальную скорость в основном влияют канал, MTU и загрузка сервера.</div></details><details><summary>Можно ли использовать одинаковые параметры на нескольких серверах?</summary><div class="a">Можно, но лучше генерировать разные: так трафик сложнее сгруппировать и заблокировать.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="chto-takoe-amneziawg.html"><b>Что такое AmneziaWG и зачем он нужен</b><span>Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут т…</span></a>
+<a class="rel" href="wireguard-config-generator.html"><b>Генератор WireGuard-конфигов онлайн: инструкция</b><span>Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем от…</span></a>
+<a class="rel" href="mtu-1280-wireguard.html"><b>MTU 1280 в WireGuard и AmneziaWG: зачем и как подобрать</b><span>Почему VPN подключается, но сайты не открываются, и как MTU 1280 решает проблемы с фрагментацией в WireGuard и…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

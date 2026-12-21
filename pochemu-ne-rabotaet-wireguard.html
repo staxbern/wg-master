@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Почему WireGuard не работает в России и как это исправить | WG-Мастер</title>
+<meta name="description" content="WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки WireGuard и способы решения: AmneziaWG, смена порта, VLESS Reality.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/pochemu-ne-rabotaet-wireguard.html">
+<meta property="og:title" content="Почему WireGuard не работает в России и как это исправить">
+<meta property="og:description" content="WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки WireGuard и способы решения: AmneziaWG, смена порта, VLESS Reality.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/pochemu-ne-rabotaet-wireguard.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Почему WireGuard не работает в России и что делать", "description": "WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки WireGuard и способы решения: AmneziaWG, смена порта, VLESS Reality.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/pochemu-ne-rabotaet-wireguard.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Почему WireGuard не работает в России и что делать", "item": "https://staxbern.github.io/wg-master/pochemu-ne-rabotaet-wireguard.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Может ли помочь смена порта WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "Иногда да, если провайдер блокирует только стандартный 51820. Но если блокировка идёт по сигнатуре протокола, смена порта не поможет: нужен AmneziaWG."}}, {"@type": "Question", "name": "Почему на Wi-Fi работает, а на мобильном нет?", "acceptedAnswer": {"@type": "Answer", "text": "Мобильные операторы чаще ограничивают UDP. Помогает AmneziaWG с другими параметрами, смена порта или протоколы поверх TLS."}}, {"@type": "Question", "name": "Сразу ли перестанет работать обычный WireGuard?", "acceptedAnswer": {"@type": "Answer", "text": "Если соединение рвётся через несколько секунд после подключения, это почти наверняка DPI-блокировка. Переходите на AmneziaWG или другие протоколы."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Почему WireGuard не работает в России и что делать</div>
+  <article>
+    <h1>Почему WireGuard не работает в России и что делать</h1>
+    <p class="lead">Симптомы обычно одинаковы: туннель поднимается на пару секунд и пропадает, либо подключение не устанавливается вовсе. Разберём причины и решения по порядку.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Причина 1. Блокировка по сигнатуре протокола</h2>
+<p>Системы DPI определяют WireGuard по характерным размерам и заголовкам handshake-пакетов. Если провайдер настроил фильтр по WireGuard, соединение будет блокироваться независимо от порта.</p><p><b>Решение:</b> включите в генераторе режим AmneziaWG. Обфускация меняет заголовки и добавляет случайные данные, поэтому сигнатура перестаёт совпадать. См. <a href='chto-takoe-amneziawg.html'>что такое AmneziaWG</a>.</p>
+<h2 id="s2">Причина 2. Блокировка UDP-трафика</h2>
+<p>Часть провайдеров и мобильных операторов ограничивает или полностью блокирует UDP на нестандартных портах. WireGuard и AmneziaWG работают именно через UDP, поэтому в таких сетях они не помогут.</p><p><b>Решение:</b> протоколы поверх TCP/TLS на порту 443: например, VLESS Reality или Hysteria2. Они маскируются под обычный HTTPS-трафик.</p>
+<h2 id="s3">Причина 3. «Белые списки»</h2>
+<p>В некоторых регионах действует режим белых списков: пропускается трафик только к разрешённым адресам и портам. В этом случае не помогут ни смена порта, ни обфускация UDP.</p><p><b>Решение:</b> сервер должен слушать 443-й порт и маскироваться под разрешённый сайт (VLESS Reality) либо использовать протокол, похожий на HTTPS. Подробнее: в статье <a href='belye-spiski-vpn.html'>«Белые списки и VPN»</a>.</p>
+<h2 id="s4">Причина 4. Ошибки в конфигурации</h2>
+<p>Если туннель вообще не поднимается, проверьте: 1) запущен ли сервис на сервере; 2) открыт ли UDP-порт у хостера; 3) совпадает ли Endpoint с IP сервера; 4) одинаковые ли параметры обфускации на сервере и клиенте; 5) правильный ли MTU.</p><p>В <a href='index.html#generator'>генераторе WG-Мастер</a> конфиги сервера и клиентов всегда согласованы, поэтому чаще всего проблема именно в фаерволе хостера или в выборе протокола.</p>
+<h2 id="s5">Причина 5. Сервер заблокирован по IP</h2>
+<p>Иногда IP-адрес VPS попадает в блок-лист провайдера или в базу «нежелательных» адресов. Признак: VPN не работает ни на одном устройстве и ни с какими параметрами.</p><p><b>Решение:</b> смените IP у хостера (пересоздайте сервер) или выберите другую страну/дата-центр.</p>
+<h2 id="s6">Порядок действий</h2>
+<ol><li>Проверьте работу WireGuard на другом порту (кнопка «случайный» в генераторе).</li><li>Переключитесь на AmneziaWG и перегенерируйте конфиги.</li><li>Уменьшите MTU до 1280.</li><li>Если ничего не меняется: проверьте сеть на «белые списки» и переходите на VLESS Reality / Hysteria2.</li></ol>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Может ли помочь смена порта WireGuard?</summary><div class="a">Иногда да, если провайдер блокирует только стандартный 51820. Но если блокировка идёт по сигнатуре протокола, смена порта не поможет: нужен AmneziaWG.</div></details><details><summary>Почему на Wi-Fi работает, а на мобильном нет?</summary><div class="a">Мобильные операторы чаще ограничивают UDP. Помогает AmneziaWG с другими параметрами, смена порта или протоколы поверх TLS.</div></details><details><summary>Сразу ли перестанет работать обычный WireGuard?</summary><div class="a">Если соединение рвётся через несколько секунд после подключения, это почти наверняка DPI-блокировка. Переходите на AmneziaWG или другие протоколы.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="belye-spiski-vpn.html"><b>Белые списки и VPN: что работает, а что нет</b><span>Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоко…</span></a>
+<a class="rel" href="chto-takoe-amneziawg.html"><b>Что такое AmneziaWG и зачем он нужен</b><span>Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут т…</span></a>
+<a class="rel" href="amneziawg-ili-vless-reality.html"><b>AmneziaWG или VLESS Reality: что выбрать</b><span>Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что в…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

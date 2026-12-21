@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Белые списки и VPN: какие протоколы работают в 2026 году | WG-Мастер</title>
+<meta name="description" content="Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоколы выбирать: VLESS Reality, Hysteria2 и другие.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/belye-spiski-vpn.html">
+<meta property="og:title" content="Белые списки и VPN: какие протоколы работают в 2026 году">
+<meta property="og:description" content="Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоколы выбирать: VLESS Reality, Hysteria2 и другие.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/belye-spiski-vpn.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Белые списки и VPN: что работает, а что нет", "description": "Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоколы выбирать: VLESS Reality, Hysteria2 и другие.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/belye-spiski-vpn.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Белые списки и VPN: что работает, а что нет", "item": "https://staxbern.github.io/wg-master/belye-spiski-vpn.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли обойти белые списки бесплатным VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Бесплатные публичные VPN и прокси обычно быстро блокируются или сами собирают данные. Надёжнее собственный сервер с VLESS Reality или проверенный платный сервис с бесплатным тестом."}}, {"@type": "Question", "name": "Работает ли AmneziaWG при белых списках?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, нет: обфускация не помогает, если сеть не пропускает UDP или адрес сервера вне разрешённой зоны."}}, {"@type": "Question", "name": "Почему важен порт 443?", "acceptedAnswer": {"@type": "Answer", "text": "Порт 443: стандартный HTTPS. Он почти всегда открыт, и трафик на него не выглядит подозрительно."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Белые списки и VPN: что работает, а что нет</div>
+  <article>
+    <h1>Белые списки и VPN: что работает, а что нет</h1>
+    <p class="lead">Белые списки - это режим фильтрации, при котором провайдер пропускает только трафик к заранее разрешённым адресам и портам. Разберём, какие протоколы обхода в нём работают.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Как работают белые списки</h2>
+<p>Вместо того чтобы блокировать отдельные сайты, провайдер пропускает только «белый» список направлений: обычно это российские госуслуги, банки, некоторые мессенджеры и сайты, а также разрешённые IP-адреса. Всё остальное отбрасывается на уровне сети.</p><p>Для VPN это означает: сервер должен быть доступен по IP и порту из разрешённой зоны, а трафик должен выглядеть как обычный HTTPS.</p>
+<h2 id="s2">Почему WireGuard и OpenVPN обычно не работают</h2>
+<p>WireGuard и AmneziaWG используют UDP. В белых списках UDP-трафик на нестандартных портах часто просто не пропускается, а обфускация не помогает, потому что адрес сервера не входит в разрешённую зону или протокол не похож на HTTPS. OpenVPN также легко определяется по сигнатуре.</p>
+<h2 id="s3">Что работает: VLESS Reality</h2>
+<p>VLESS Reality: протокол семейства Xray. Сервер слушает 443-й порт и притворяется обычным HTTPS-сайтом (например, крупным зарубежным доменом). Для DPI соединение неотличимо от посещения этого сайта: тот же TLS, тот же сертификат, тот же SNI. При этом реальный трафик передаётся внутри защищённого туннеля.</p><p>Именно поэтому VLESS Reality чаще всего рекомендуют для сетей с белыми списками.</p>
+<h2 id="s4">Что работает: Hysteria2</h2>
+<p>Hysteria2 работает поверх QUIC (UDP) и умеет маскироваться под HTTP/3. Он показывает высокую скорость на нестабильных каналах, но, как и любой UDP-протокол, зависит от того, пропускает ли оператор UDP на выбранном порту. В белых списках обычно используют порт 443.</p>
+<h2 id="s5">Что делать, если вы не хотите поднимать сервер</h2>
+<p>Настройка VLESS Reality требует сервера с 443-м портом, домена-заглушки и аккуратной конфигурации. Если возиться не хочется, есть готовые сервисы: например, <a href='samostoyatelnyy-vpn-ili-trust-vpn.html'>Trust VPN</a> с протоколами VLESS Reality и Hysteria2 и бесплатным тестом на 3 дня.</p>
+<h2 id="s6">Короткий вывод</h2>
+<ul><li>Обычный WireGuard/AmneziaWG: для сетей без жёстких ограничений UDP.</li><li>VLESS Reality: универсальный выбор для белых списков.</li><li>Hysteria2: когда нужна максимальная скорость и UDP не заблокирован.</li></ul>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Можно ли обойти белые списки бесплатным VPN?</summary><div class="a">Бесплатные публичные VPN и прокси обычно быстро блокируются или сами собирают данные. Надёжнее собственный сервер с VLESS Reality или проверенный платный сервис с бесплатным тестом.</div></details><details><summary>Работает ли AmneziaWG при белых списках?</summary><div class="a">Как правило, нет: обфускация не помогает, если сеть не пропускает UDP или адрес сервера вне разрешённой зоны.</div></details><details><summary>Почему важен порт 443?</summary><div class="a">Порт 443: стандартный HTTPS. Он почти всегда открыт, и трафик на него не выглядит подозрительно.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="amneziawg-ili-vless-reality.html"><b>AmneziaWG или VLESS Reality: что выбрать</b><span>Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что в…</span></a>
+<a class="rel" href="pochemu-ne-rabotaet-wireguard.html"><b>Почему WireGuard не работает в России и что делать</b><span>WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки…</span></a>
+<a class="rel" href="samostoyatelnyy-vpn-ili-trust-vpn.html"><b>Свой VPN на VPS или готовый сервис: что выбрать</b><span>Сравниваем самостоятельный VPN на VPS и готовый сервис Trust VPN: стоимость, время настройки, протоколы, работ…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

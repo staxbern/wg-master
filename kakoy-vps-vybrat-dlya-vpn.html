@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какой VPS выбрать для VPN: требования, страны, цены | WG-Мастер</title>
+<meta name="description" content="Что важно учитывать при выборе VPS для личного VPN: расположение сервера, публичный IPv4, операционная система, канал, оплата и ограничения хостеров.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/kakoy-vps-vybrat-dlya-vpn.html">
+<meta property="og:title" content="Какой VPS выбрать для VPN: требования, страны, цены">
+<meta property="og:description" content="Что важно учитывать при выборе VPS для личного VPN: расположение сервера, публичный IPv4, операционная система, канал, оплата и ограничения хостеров.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/kakoy-vps-vybrat-dlya-vpn.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Какой VPS выбрать для своего VPN", "description": "Что важно учитывать при выборе VPS для личного VPN: расположение сервера, публичный IPv4, операционная система, канал, оплата и ограничения хостеров.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/kakoy-vps-vybrat-dlya-vpn.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Какой VPS выбрать для своего VPN", "item": "https://staxbern.github.io/wg-master/kakoy-vps-vybrat-dlya-vpn.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Подойдёт ли VPS с 512 МБ памяти?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для WireGuard/AmneziaWG и нескольких устройств этого достаточно с большим запасом."}}, {"@type": "Question", "name": "Нужен ли отдельный домен для VPN?", "acceptedAnswer": {"@type": "Answer", "text": "Для AmneziaWG и WireGuard: нет, достаточно IP-адреса. Домен может понадобиться только для VLESS Reality (и то в качестве маскировки)."}}, {"@type": "Question", "name": "Можно ли взять российский VPS?", "acceptedAnswer": {"@type": "Answer", "text": "Технически можно, но обход блокировок с российским сервером обычно бессмысленен: трафик всё равно проходит через российского провайдера."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>Какой VPS выбрать для своего VPN</div>
+  <article>
+    <h1>Какой VPS выбрать для своего VPN</h1>
+    <p class="lead">Для личного VPN на AmneziaWG или WireGuard подойдёт самый дешёвый сервер. Но несколько деталей могут сэкономить вам время и деньги.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Минимальные требования</h2>
+<ul><li><b>Публичный IPv4.</b> Обязательно: без него клиенты не смогут подключиться.</li><li><b>1 vCPU и 512 МБ–1 ГБ RAM.</b> Этого достаточно для VPN на несколько человек.</li><li><b>Ubuntu 22.04 или 24.04.</b> Для режима AmneziaWG; для WireGuard подойдёт и Debian.</li><li><b>Канал от 100 Мбит/с.</b> Обычно у хостеров этого с запасом.</li></ul>
+<h2 id="s2">Где лучше разместить сервер</h2>
+<p>Если вы в России, выбирайте страны с прямой связью: Финляндия, Эстония, Латвия, Германия, Нидерланды, Турция, Казахстан. Чем ближе сервер, тем ниже задержка. Для видеозвонков и игр важнее пинг, чем максимальная скорость.</p><p>Не выбирайте сервер в стране, которая ограничивает торренты или имеет репутационные блокировки, если планируете качать большой трафик.</p>
+<h2 id="s3">На что смотреть в тарифах</h2>
+<p><b>Ограничение трафика.</b> Для личного VPN хватает 1–2 ТБ в месяц, но некоторые хостеры дают безлимит.</p><p><b>Оплата.</b> Проверьте, что хостер принимает удобный вам способ оплаты и не блокирует аккаунты из России.</p><p><b>Фаервол в панели.</b> У некоторых хостеров нужно отдельно открыть UDP-порт в панели управления: иначе VPN не заработает, даже если на сервере всё настроено.</p>
+<h2 id="s4">Сколько стоит</h2>
+<p>Обычно 200–500 ₽ в месяц за минимальный сервер. Годовые тарифы могут быть дешевле, но для первого раза лучше взять месяц и проверить, как ведёт себя провайдер.</p>
+<h2 id="s5">Как быстро развернуть сервер</h2>
+<p>После оплаты хостер пришлёт IP и пароль root. Вставьте IP в <a href='index.html#generator'>генератор WG-Мастер</a>, скачайте install.sh и клиентские конфиги, затем выполните скрипт на сервере по SSH: подробная инструкция есть в статье <a href='kak-nastroit-amneziawg-na-vps.html'>«Как настроить AmneziaWG на VPS»</a>.</p>
+<h2 id="s6">Если не хочется администрировать сервер</h2>
+<p>Свой VPS требует минимальных навыков SSH. Если это не для вас, есть готовые решения: например, Trust VPN с серверами в 9 странах, протоколами VLESS Reality и Hysteria2 и бесплатным тестом на 3 дня.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Подойдёт ли VPS с 512 МБ памяти?</summary><div class="a">Да, для WireGuard/AmneziaWG и нескольких устройств этого достаточно с большим запасом.</div></details><details><summary>Нужен ли отдельный домен для VPN?</summary><div class="a">Для AmneziaWG и WireGuard: нет, достаточно IP-адреса. Домен может понадобиться только для VLESS Reality (и то в качестве маскировки).</div></details><details><summary>Можно ли взять российский VPS?</summary><div class="a">Технически можно, но обход блокировок с российским сервером обычно бессмысленен: трафик всё равно проходит через российского провайдера.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="kak-nastroit-amneziawg-na-vps.html"><b>Как настроить AmneziaWG на VPS за 5 минут</b><span>Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение теле…</span></a>
+<a class="rel" href="samostoyatelnyy-vpn-ili-trust-vpn.html"><b>Свой VPN на VPS или готовый сервис: что выбрать</b><span>Сравниваем самостоятельный VPN на VPS и готовый сервис Trust VPN: стоимость, время настройки, протоколы, работ…</span></a>
+<a class="rel" href="wireguard-config-generator.html"><b>Генератор WireGuard-конфигов онлайн: инструкция</b><span>Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем от…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

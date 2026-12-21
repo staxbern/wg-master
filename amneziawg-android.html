@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmneziaWG на Android: установка, QR-код и решение проблем | WG-Мастер</title>
+<meta name="description" content="Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как проверить работу VPN и что делать при ошибках.">
+<link rel="canonical" href="https://staxbern.github.io/wg-master/amneziawg-android.html">
+<meta property="og:title" content="AmneziaWG на Android: установка, QR-код и решение проблем">
+<meta property="og:description" content="Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как проверить работу VPN и что делать при ошибках.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://staxbern.github.io/wg-master/amneziawg-android.html">
+<meta property="og:site_name" content="WG-Мастер">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 27l10 18 8-13 8 13 10-18' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AmneziaWG на Android: установка и подключение", "description": "Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как проверить работу VPN и что делать при ошибках.", "inLanguage": "ru-RU", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": "https://staxbern.github.io/wg-master/amneziawg-android.html", "author": {"@type": "Organization", "name": "WG-Мастер", "url": "https://staxbern.github.io/wg-master/"}, "publisher": {"@type": "Organization", "name": "WG-Мастер", "logo": {"@type": "ImageObject", "url": "https://staxbern.github.io/wg-master/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Генератор", "item": "https://staxbern.github.io/wg-master/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://staxbern.github.io/wg-master/guides.html"}, {"@type": "ListItem", "position": 3, "name": "AmneziaWG на Android: установка и подключение", "item": "https://staxbern.github.io/wg-master/amneziawg-android.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужен ли root на Android?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. AmneziaWG использует системный VPN-интерфейс Android и работает без root-прав."}}, {"@type": "Question", "name": "Почему VPN отключается при блокировке экрана?", "acceptedAnswer": {"@type": "Answer", "text": "Android экономит батарею и может останавливать VPN-сервис. Разрешите приложению фоновую работу и отключите оптимизацию батареи для него."}}, {"@type": "Question", "name": "Можно ли импортировать обычный WireGuard-конфиг в AmneziaWG?", "acceptedAnswer": {"@type": "Answer", "text": "Да, приложение понимает оба формата, но для блокировок лучше использовать именно конфиг с параметрами AmneziaWG."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 25l12 22 10-16 10 16 12-22" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WG<em>-Мастер</em></span></a>
+  <nav><a href="index.html#generator">Генератор</a><a href="guides.html">Гайды</a><a href="index.html#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Trust VPN: 3 дня бесплатно</a>
+</div></header>
+<main><div class="wrap">
+  <div class="crumbs"><a href="index.html">Главная</a><span>›</span><a href="guides.html">Гайды</a><span>›</span>AmneziaWG на Android: установка и подключение</div>
+  <article>
+    <h1>AmneziaWG на Android: установка и подключение</h1>
+    <p class="lead">Android: самый быстрый способ начать пользоваться своим VPN: приложение AmneziaWG импортирует конфиг одним QR-кодом.</p>
+    <div class="meta"><span>Обновлено: 21.12.2026</span><span>Время чтения: ~3 мин</span><span>WG-Мастер</span></div>
+    
+    <h2 id="s1">Что понадобится</h2>
+<ul><li>Смартфон или планшет на Android 8.0 и новее.</li><li>QR-код из <a href='index.html#generator'>генератора WG-Мастер</a> или файл .conf.</li><li>Приложение AmneziaWG (Google Play или официальный сайт Amnezia).</li></ul><p>Если Play Market недоступен, скачайте APK с официального сайта проекта или его GitHub-релизов.</p>
+<h2 id="s2">Шаг 1. Установка приложения</h2>
+<p>Откройте Google Play, найдите AmneziaWG и установите приложение. При первом запуске оно попросит разрешение на создание VPN-подключения: без него туннель не поднять.</p>
+<h2 id="s3">Шаг 2. Импорт конфига</h2>
+<p>Нажмите «+» в правом нижнем углу. Выберите «Сканировать QR-код» и наведите камеру на QR-код из результата генератора. Если камера недоступна, сохраните файл .conf в память телефона и выберите «Импорт из файла».</p><p>Приложение покажет имя соединения и параметры. Проверьте, что имя совпадает с названием устройства из генератора, и нажмите «Создать».</p>
+<h2 id="s4">Шаг 3. Подключение и проверка</h2>
+<p>Вернитесь на главный экран приложения и нажмите «Подключить». В строке состояния Android появится значок ключа или VPN. Откройте в браузере 2ip.ru: IP должен совпасть с адресом вашего VPS.</p><p>Если сайт не открывается, хотя VPN подключён, проверьте, что в конфиге указан DNS 1.1.1.1 или 8.8.8.8, и что на сервере запущен awg-quick@awg0.</p>
+<h2 id="s5">Если не подключается на Android</h2>
+<p><b>Приложение пишет «Ошибка подключения».</b> Проверьте, что сервер запущен, а в конфиге правильный Endpoint (IP и порт). На мобильном интернете попробуйте переключиться на Wi-Fi: иногда оператор блокирует UDP-порт.</p><p><b>Подключается, но интернет не работает.</b> Уменьшите MTU до 1280, перегенерируйте конфиг и импортируйте его заново. Также убедитесь, что в конфиге нет второго IPv6-адреса в AllowedIPs.</p><p><b>Работает 10–30 секунд и отваливается.</b> Это типичный признак DPI-блокировки UDP. Смените порт на случайный в генераторе, а если не поможет: нужен VLESS Reality или Hysteria2.</p><p><b>Android ограничивает фоновую работу.</b> В настройках батареи разрешите приложению работу в фоне, иначе система будет отключать VPN при блокировке экрана.</p>
+<h2 id="s6">Можно ли использовать один конфиг на двух телефонах?</h2>
+<p>Технически можно, но лучше не стоит: при одновременном подключении одного и того же ключа с двух устройств возможны конфликты сессий. В генераторе можно за минуту создать отдельный конфиг для каждого телефона.</p>
+
+    <section class="faq"><h2>Частые вопросы</h2><details open><summary>Нужен ли root на Android?</summary><div class="a">Нет. AmneziaWG использует системный VPN-интерфейс Android и работает без root-прав.</div></details><details><summary>Почему VPN отключается при блокировке экрана?</summary><div class="a">Android экономит батарею и может останавливать VPN-сервис. Разрешите приложению фоновую работу и отключите оптимизацию батареи для него.</div></details><details><summary>Можно ли импортировать обычный WireGuard-конфиг в AmneziaWG?</summary><div class="a">Да, приложение понимает оба формата, но для блокировок лучше использовать именно конфиг с параметрами AmneziaWG.</div></details></section>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>Не хотите настраивать сервер? <em>Trust VPN</em> уже готов</h3><p>40+ серверов в 9 странах, протоколы VLESS Reality и Hysteria2 для обхода белых списков, подключение за минуту. 3 дня бесплатно: проверьте скорость до оплаты.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Попробовать бесплатно</a><a class="btn btn-ghost" href="index.html#generator">Открыть генератор конфигов</a></div></aside>
+    <section class="related"><h2>Читайте также</h2><div class="rel-grid"><a class="rel" href="amneziawg-windows.html"><b>AmneziaWG на Windows: установка и подключение</b><span>Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, …</span></a>
+<a class="rel" href="amneziawg-ios.html"><b>AmneziaWG на iPhone и iPad (iOS)</b><span>Как установить AmneziaWG на iOS, импортировать конфиг из QR-кода или файла, включить VPN и исправить типичные …</span></a>
+<a class="rel" href="belye-spiski-vpn.html"><b>Белые списки и VPN: что работает, а что нет</b><span>Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоко…</span></a></div></section>
+  </article>
+</div></main>
+<div class="sticky"><div class="in">
+  <span><b>Нужен готовый VPN без настройки?</b> Trust VPN: 3 дня бесплатно.</span>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener">Открыть бота</a>
+</div></div>
+<footer><div class="wrap in">
+  <span>© 2026 WG-Мастер: бесплатный генератор конфигов AmneziaWG / WireGuard.</span>
+  <span><a href="index.html">Генератор</a> · <a href="guides.html">Все гайды</a></span>
+</div></footer>
+</body></html>

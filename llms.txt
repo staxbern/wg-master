@@ -1,0 +1,26 @@
+# WG-Мастер
+
+> Бесплатный офлайн-генератор конфигов AmneziaWG и WireGuard для своего VPS: ключи, install.sh, клиентские .conf и QR-коды.
+
+## Генератор
+- [Генератор конфигов AmneziaWG / WireGuard](https://staxbern.github.io/wg-master/)
+
+## Гайды
+- [Что такое AmneziaWG и зачем он нужен](https://staxbern.github.io/wg-master/chto-takoe-amneziawg.html): Простыми словами: чем AmneziaWG отличается от WireGuard, как параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 прячут трафик от DPI и когда этого недостаточно.
+- [Как настроить AmneziaWG на VPS за 5 минут](https://staxbern.github.io/wg-master/kak-nastroit-amneziawg-na-vps.html): Пошаговая инструкция: аренда VPS, генерация конфигов AmneziaWG, запуск install.sh на Ubuntu и подключение телефона или компьютера. Без ручного ввода ключей.
+- [AmneziaWG на Windows: установка и подключение](https://staxbern.github.io/wg-master/amneziawg-windows.html): Как установить AmneziaWG на Windows 10/11, импортировать конфиг из генератора, включить туннель и что делать, если подключение не устанавливается.
+- [AmneziaWG на Android: установка и подключение](https://staxbern.github.io/wg-master/amneziawg-android.html): Как подключить AmneziaWG на Android: где скачать приложение, как отсканировать QR-код из генератора, как проверить работу VPN и что делать при ошибках.
+- [AmneziaWG на iPhone и iPad (iOS)](https://staxbern.github.io/wg-master/amneziawg-ios.html): Как установить AmneziaWG на iOS, импортировать конфиг из QR-кода или файла, включить VPN и исправить типичные ошибки на iPhone.
+- [AmneziaWG на macOS: установка и подключение](https://staxbern.github.io/wg-master/amneziawg-macos.html): Инструкция для Mac: установка AmneziaWG или Amnezia VPN, импорт конфига, запуск туннеля и устранение типичных ошибок на macOS.
+- [AmneziaWG на Linux: подключение из терминала](https://staxbern.github.io/wg-master/amneziawg-linux.html): Как установить AmneziaWG на Linux (Ubuntu/Debian), положить конфиг в /etc/amnezia/amneziawg, поднять туннель через awg-quick и проверить подключение.
+- [Генератор WireGuard-конфигов онлайн: инструкция](https://staxbern.github.io/wg-master/wireguard-config-generator.html): Что делает генератор конфигов WireGuard и AmneziaWG, какие данные нужны, как проверить готовый конфиг и чем отличается режим WireGuard от AmneziaWG.
+- [Почему WireGuard не работает в России и что делать](https://staxbern.github.io/wg-master/pochemu-ne-rabotaet-wireguard.html): WireGuard подключается и сразу отключается, не грузятся сайты или нет соединения? Разбираем причины блокировки WireGuard и способы решения: AmneziaWG, смена порта, VLESS Reality.
+- [Белые списки и VPN: что работает, а что нет](https://staxbern.github.io/wg-master/belye-spiski-vpn.html): Что такое белые списки при блокировках интернета, почему WireGuard и OpenVPN в них не работают и какие протоколы выбирать: VLESS Reality, Hysteria2 и другие.
+- [AmneziaWG или VLESS Reality: что выбрать](https://staxbern.github.io/wg-master/amneziawg-ili-vless-reality.html): Сравниваем AmneziaWG и VLESS Reality: скорость, сложность настройки, устойчивость к DPI и белым спискам. Что выбрать для дома, телефона и работы.
+- [Параметры обфускации AmneziaWG: что означают Jc, Jmin, Jmax, S1, S2 и H1–H4](https://staxbern.github.io/wg-master/parametry-obfuskacii-amneziawg.html): Что означают параметры Jc, Jmin, Jmax, S1, S2 и H1–H4 в конфиге AmneziaWG, как они влияют на стабильность и скорость и почему их нужно подбирать случайно.
+- [Какой VPS выбрать для своего VPN](https://staxbern.github.io/wg-master/kakoy-vps-vybrat-dlya-vpn.html): Что важно учитывать при выборе VPS для личного VPN: расположение сервера, публичный IPv4, операционная система, канал, оплата и ограничения хостеров.
+- [MTU 1280 в WireGuard и AmneziaWG: зачем и как подобрать](https://staxbern.github.io/wg-master/mtu-1280-wireguard.html): Почему VPN подключается, но сайты не открываются, и как MTU 1280 решает проблемы с фрагментацией в WireGuard и AmneziaWG. Как проверить и изменить MTU.
+- [WireGuard, AmneziaWG, VLESS Reality, Hysteria2 и OpenVPN: сравнение](https://staxbern.github.io/wg-master/sravnenie-protokolov-vpn.html): Большая таблица и сравнение протоколов для обхода блокировок: скорость, устойчивость к DPI, сложность настройки, работа в белых списках и на мобильных сетях.
+- [Как проверить VPN на утечки IP и DNS](https://staxbern.github.io/wg-master/kak-proverit-vpn-na-utechki.html): Проверяем VPN на утечки: реальный IP через WebRTC, DNS-резолверы, геолокация, IPv6 и время. Что делать, если VPN «палит» ваш настоящий адрес.
+- [VPN на несколько устройств: телефон, ноутбук, роутер](https://staxbern.github.io/wg-master/kak-razdat-vpn-na-neskolko-ustroystv.html): Сколько устройств можно подключить к одному VPS, как создать отдельные конфиги для каждого, как настроить VPN на роутере и избежать конфликтов ключей.
+- [Свой VPN на VPS или готовый сервис: что выбрать](https://staxbern.github.io/wg-master/samostoyatelnyy-vpn-ili-trust-vpn.html): Сравниваем самостоятельный VPN на VPS и готовый сервис Trust VPN: стоимость, время настройки, протоколы, работа в белых списках и удобство для обычного пользователя.
