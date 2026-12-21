@@ -28,9 +28,16 @@
 
 ## Другие проекты
 
+- [Все проекты](https://staxbern.github.io/tools/): хаб всех инструментов.
+
 - [Reality-Мастер](https://staxbern.github.io/reality-master/): генератор конфигов VLESS Reality для Xray и 7 гайдов.
 - [mt-proxy.world](https://mt-proxy.world/) — бесплатные MTProto-прокси для Telegram с ежечасной проверкой.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo) — готовый VPN без настройки: VLESS Reality, Hysteria2, 40+ серверов, 3 дня бесплатно.
+- [VPN-Панель](https://staxbern.github.io/vpn-panel/): веб-управление AmneziaWG / WireGuard сервером.
+- [Пароль-Мастер](https://staxbern.github.io/password-master/): генератор паролей и проверка стойкости.
+- [DPI-Тест](https://staxbern.github.io/dpi-test/): проверка доступности сервисов.
+- [IP-Доктор](https://staxbern.github.io/ip-doctor/): проверка IP и утечек WebRTC.
+- [Trust VPN Гид](https://staxbern.github.io/trust-vpn-guide/): статьи о белых списках.
 
 ## Как открыть
 
