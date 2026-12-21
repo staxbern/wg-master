@@ -26,6 +26,11 @@
 - [AmneziaWG или VLESS Reality](https://staxbern.github.io/wg-master/guides.htmlamneziawg-ili-vless-reality.html)
 - [Все гайды](https://staxbern.github.io/wg-master/guides.html)
 
+## Другие проекты
+
+- [mt-proxy.world](https://mt-proxy.world/) — бесплатные MTProto-прокси для Telegram с ежечасной проверкой.
+- [Trust VPN](https://t.me/trust_vpn_robot?start=seo) — готовый VPN без настройки: VLESS Reality, Hysteria2, 40+ серверов, 3 дня бесплатно.
+
 ## Как открыть
 
 - Онлайн: [staxbern.github.io/wg-master](https://staxbern.github.io/wg-master/)
