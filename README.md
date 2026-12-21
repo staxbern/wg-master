@@ -28,6 +28,7 @@
 
 ## Другие проекты
 
+- [Reality-Мастер](https://staxbern.github.io/reality-master/): генератор конфигов VLESS Reality для Xray и 7 гайдов.
 - [mt-proxy.world](https://mt-proxy.world/) — бесплатные MTProto-прокси для Telegram с ежечасной проверкой.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo) — готовый VPN без настройки: VLESS Reality, Hysteria2, 40+ серверов, 3 дня бесплатно.
 
